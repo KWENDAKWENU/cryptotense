@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#2d0066">
+    <meta name="description" content="CryptoTense - Learn English Tenses the Fun Way! Form One & O-Level Tanzania TIE Syllabus 2023">
+    <title>CryptoTense | Learn English Tenses - Form One Tanzania</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        #splashScreen{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a003e 0%,#0d0033 40%,#00091f 100%);overflow:hidden;transition:opacity 4s ease,visibility 4s ease}
+        #splashScreen.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 4s ease,visibility 4s ease}
+        .splash-bg-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+        .splash-star{position:absolute;background:white;border-radius:50%;animation:twinkle var(--d,2s) ease-in-out infinite var(--delay,0s)}
+        @keyframes twinkle{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+        .splash-logo{font-size:clamp(70px,18vw,110px);animation:splashBounce .8s cubic-bezier(.36,.07,.19,.97) .2s both,splashFloat 3s ease-in-out 1.1s infinite;filter:drop-shadow(0 0 30px rgba(162,89,255,0.8));position:relative;z-index:2}
+        @keyframes splashBounce{0%{transform:scale(0)rotate(-20deg);opacity:0}60%{transform:scale(1.2)rotate(5deg);opacity:1}80%{transform:scale(.95)rotate(-3deg)}100%{transform:scale(1)rotate(0);opacity:1}}
+        @keyframes splashFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        .splash-title{font-size:clamp(1.8em,7vw,3em);font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#ff6bff,#a259ff,#00d4ff,#ff6bff);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientShift 2s linear infinite,fadeInUp .6s ease .6s both;margin-top:20px;position:relative;z-index:2}
+        @keyframes gradientShift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        .splash-subtitle{color:#c8a0ff;font-size:.95em;margin-top:8px;animation:fadeInUp .6s ease .8s both;position:relative;z-index:2;text-align:center;padding:0 20px}
+        .splash-tagline{color:#ffd700;font-size:.85em;margin-top:6px;animation:fadeInUp .6s ease 1s both;position:relative;z-index:2}
+        .splash-loader-wrap{margin-top:45px;width:min(220px,70vw);animation:fadeInUp .6s ease 1.1s both;position:relative;z-index:2}
+        .splash-loader-bar{height:6px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
+        .splash-loader-fill{height:100%;width:0%;background:linear-gradient(90deg,#a259ff,#ff6bff,#00d4ff);border-radius:10px;animation:loadBar 3.5s cubic-bezier(.4,0,.2,1) .5s forwards}
+        @keyframes loadBar{0%{width:0%}20%{width:25%}40%{width:45%}60%{width:65%}80%{width:85%}100%{width:100%}}
+        .splash-loader-text{text-align:center;color:#888;font-size:12px;margin-top:8px;animation:blinkText .8s ease infinite}
+        @keyframes blinkText{0%,100%{opacity:.5}50%{opacity:1}}
+        .splash-badges{display:flex;gap:10px;margin-top:28px;animation:fadeInUp .6s ease 1.3s both;position:relative;z-index:2;flex-wrap:wrap;justify-content:center;padding:0 15px}
+        .splash-badge{background:rgba(162,89,255,.2);border:1px solid rgba(162,89,255,.5);padding:5px 14px;border-radius:30px;color:#d0a0ff;font-size:11px;font-weight:bold}
+        .splash-ring{position:absolute;border-radius:50%;border:1px solid rgba(162,89,255,.15);animation:ringPulse 3s ease-in-out infinite}
+        @keyframes ringPulse{0%,100%{transform:scale(1);opacity:.2}50%{transform:scale(1.08);opacity:.6}}
+        .splash-tap-prompt{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);color:#ffd700;font-size:14px;font-weight:bold;z-index:100000;animation:pulseTap 1.5s ease-in-out infinite;background:rgba(0,0,0,0.6);padding:10px 20px;border-radius:30px;border:1px solid rgba(255,215,0,0.3);pointer-events:none;text-align:center}
+        @keyframes pulseTap{0%,100%{opacity:.7;transform:translateX(-50%)scale(1)}50%{opacity:1;transform:translateX(-50%)scale(1.05)}}
+        .splash-skip-btn{position:fixed;bottom:30px;right:30px;z-index:100001;background:rgba(162,89,255,0.3);border:1px solid rgba(162,89,255,0.5);color:#d0a0ff;padding:8px 16px;border-radius:25px;font-size:12px;cursor:pointer;transition:all .3s;opacity:0;animation:fadeInUp .6s ease 3s forwards}
+        .splash-skip-btn:hover{background:rgba(162,89,255,0.5);transform:scale(1.05)}
+
+        /* TIMER */
+        .timer-container{background:rgba(0,0,0,0.5);border-radius:20px;padding:12px 20px;margin-bottom:10px;border:1px solid rgba(255,215,0,0.3);text-align:center}
+        .timer-label{color:#ffd700;font-size:11px;font-weight:bold;margin-bottom:3px;text-transform:uppercase;letter-spacing:2px}
+        .timer-value{color:#ffd700;font-size:42px;font-weight:900;line-height:1;text-shadow:0 0 20px rgba(255,215,0,0.5);transition:color 0.3s ease}
+        .timer-bar{height:5px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;margin-top:8px}
+        .timer-fill{height:100%;width:100%;background:linear-gradient(90deg,#27ae60,#ffd700);border-radius:10px;transition:width 1s linear,background 0.5s ease}
+
+        /* UNIFORM BAR */
+        .uniform-bar{display:flex;justify-content:space-between;align-items:stretch;gap:6px;margin-bottom:10px}
+        .uni-item{flex:1;background:rgba(0,0,0,0.5);border-radius:16px;padding:10px 6px;text-align:center;border:1.5px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+        .uni-score{border-color:rgba(162,89,255,0.4);background:rgba(162,89,255,0.08)}
+        .uni-level{border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.08)}
+        .uni-mistakes{border-color:rgba(231,76,60,0.4);background:rgba(231,76,60,0.08)}
+        .uni-select-btn{border-color:rgba(162,89,255,0.6)!important;background:linear-gradient(135deg,#a259ff,#7b2ff7)!important;cursor:pointer;transition:all .2s;border:2px solid rgba(162,89,255,0.6)!important}
+        .uni-select-btn:hover{background:linear-gradient(135deg,#b370ff,#8b40ff)!important;transform:scale(1.03);box-shadow:0 5px 15px rgba(162,89,255,0.4)}
+        .uni-select-btn:active{transform:scale(0.95)}
+        .uni-label{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px;opacity:0.85}
+        .uni-score .uni-label{color:#c8a0ff}
+        .uni-level .uni-label{color:#80d0ff}
+        .uni-mistakes .uni-label{color:#ff9999}
+        .uni-select-btn .uni-label{color:#ffd700}
+        .uni-value{font-size:22px;font-weight:900;line-height:1.1}
+        .uni-score .uni-value{color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,0.3)}
+        .uni-level .uni-value{color:#00d4ff;text-shadow:0 0 10px rgba(0,212,255,0.3)}
+        .uni-mistakes .uni-value{color:#ff6b6b;text-shadow:0 0 10px rgba(255,107,107,0.3)}
+        .uni-select-btn .uni-value{color:white;text-shadow:0 0 10px rgba(255,255,255,0.3)}
+
+        /* KEYBOARD 3D COMPACT */
+        .keyboard{margin-bottom:15px;padding:0 2px}
+        .keyboard-row{display:flex;justify-content:center;gap:5px;margin-bottom:5px}
+        .key{background:linear-gradient(145deg,#3a2060,#28184a);color:white;border:none;height:44px;flex:1;max-width:36px;font-size:16px;font-weight:bold;border-radius:8px;cursor:pointer;transition:all .1s;box-shadow:0 4px 0 #160d30,0 5px 10px rgba(0,0,0,0.3);border:1px solid rgba(162,89,255,0.2);-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0;text-shadow:0 1px 2px rgba(0,0,0,0.5)}
+        .key:hover{background:linear-gradient(145deg,#4d2d80,#3a1f65);transform:translateY(-2px);box-shadow:0 6px 0 #160d30,0 8px 15px rgba(0,0,0,0.4);border-color:rgba(162,89,255,0.5)}
+        .key:active{transform:translateY(2px);box-shadow:0 2px 0 #160d30,0 3px 5px rgba(0,0,0,0.3);background:linear-gradient(145deg,#2d1850,#1e1038)}
+        .key-special{max-width:48px;font-size:14px;background:linear-gradient(145deg,#4a3060,#362050)}
+        .key-delete{background:linear-gradient(145deg,#6c2490,#4a0f6b);border-color:rgba(162,89,255,0.4);font-size:20px;max-width:48px}
+        .key-delete:hover{background:linear-gradient(145deg,#8a2fb0,#5e1585)}
+        .key-check{background:linear-gradient(145deg,#27ae60,#1e8449);border-color:rgba(39,174,96,0.5);font-size:18px;font-weight:bold;max-width:48px}
+        .key-check:hover{background:linear-gradient(145deg,#2ecc71,#27ae60)}
+    </style>
+</head>
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splashScreen">
+        <div class="splash-bg-stars" id="splashStars"></div>
+        <div class="splash-ring" style="width:280px;height:280px"></div>
+        <div class="splash-ring" style="width:430px;height:430px;animation-delay:1.2s"></div>
+        <div class="splash-logo">🔐</div>
+        <div class="splash-title">CRYPTOTENSE</div>
+        <div class="splash-subtitle">Form One &amp; O-Level English Game</div>
+        <div class="splash-tagline">📚 TIE Syllabus 2023 · Tanzania</div>
+        <div class="splash-badges"><span class="splash-badge">🎮 12 Levels</span><span class="splash-badge">📖 9 Tenses</span><span class="splash-badge">🇹🇿 Tanzania</span><span class="splash-badge">🏆 3 Modes</span></div>
+        <div class="splash-loader-wrap"><div class="splash-loader-bar"><div class="splash-loader-fill"></div></div><div class="splash-loader-text" id="splashLoaderText">Loading game resources...</div></div>
+    </div>
+    <div class="splash-tap-prompt" id="splashTapPrompt">👆 Tap anywhere to start sound</div>
+    <button class="splash-skip-btn" id="splashSkipBtn">Skip ⏭️</button>
+
+    <!-- WELCOME SCREEN -->
+    <div id="welcomeScreen" class="screen welcome-container">
+        <div class="game-logo">🔐</div>
+        <h1 class="welcome-title">CRYPTOTENSE</h1>
+        <div class="welcome-subtitle">Learn English Tenses the Fun Way!</div>
+        <div class="syllabus-badge">📚 TIE Form One Syllabus 2023</div>
+        <button class="start-btn" id="startBtn">🚀 START GAME</button>
+        <div class="features">
+            <div class="feature"><div class="feature-icon">📖</div><div class="feature-text">9 Tenses</div></div>
+            <div class="feature"><div class="feature-icon">🎮</div><div class="feature-text">3 Modes</div></div>
+            <div class="feature"><div class="feature-icon">⭐</div><div class="feature-text">12 Levels</div></div>
+            <div class="feature"><div class="feature-icon">🇹🇿</div><div class="feature-text">Tanzania</div></div>
+        </div>
+    </div>
+
+    <!-- MODE SELECTION SCREEN -->
+    <div id="modeScreen" class="screen mode-container hidden">
+        <button class="back-btn" id="backToWelcomeBtn">← BACK</button>
+        <div class="mode-header"><h2>🎯 SELECT MODE</h2><p>Choose your difficulty level</p></div>
+        <div class="mode-cards">
+            <div class="mode-card easy" data-mode="easy"><div class="mode-icon">🟢</div><div class="mode-name">EASY</div><div class="mode-levels">4 Levels</div><div class="mode-desc">Basic Tenses</div><div class="mode-timer">⏱️ 30s → 22s</div><div class="mode-mistakes">❤️ 3 Lives</div></div>
+            <div class="mode-card medium" data-mode="medium"><div class="mode-icon">🟡</div><div class="mode-name">MEDIUM</div><div class="mode-levels">4 Levels</div><div class="mode-desc">Intermediate</div><div class="mode-timer">⏱️ 25s → 18s</div><div class="mode-mistakes">❤️ 4 Lives</div></div>
+            <div class="mode-card hard" data-mode="hard"><div class="mode-icon">🔴</div><div class="mode-name">HARD</div><div class="mode-levels">4 Levels</div><div class="mode-desc">Advanced</div><div class="mode-timer">⏱️ 22s → 15s</div><div class="mode-mistakes">❤️ 5 Lives</div></div>
+        </div>
+    </div>
+
+    <!-- GAME INTERFACE -->
+    <div id="gameScreen" class="screen hidden">
+        <div class="game-container">
+
+            <!-- TIMER DISPLAY (inabaki kama ilivyo) -->
+            <div class="timer-container" id="timerContainer">
+                <div class="timer-label" id="timerLabel">⏱️ TIME LEFT</div>
+                <div class="timer-value" id="timerDisplay">20</div>
+                <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+            </div>
+
+            <!-- UNIFORM BAR - All Equal Size -->
+            <div class="uniform-bar">
+                <div class="uni-item uni-score">
+                    <div class="uni-label">⭐ POINTS</div>
+                    <div class="uni-value" id="score">0</div>
+                </div>
+                <div class="uni-item uni-level">
+                    <div class="uni-label">📊 LEVEL</div>
+                    <div class="uni-value" id="levelDisplay">1/4</div>
+                </div>
+                <div class="uni-item uni-mistakes">
+                    <div class="uni-label">❌ MISTAKES</div>
+                    <div class="uni-value"><span id="mistakes">0</span>/<span id="maxMistakes">3</span></div>
+                </div>
+                <button class="uni-item uni-select-btn" id="selectLevelBtn">
+                    <div class="uni-label">📋</div>
+                    <div class="uni-value" style="font-size:13px;">SELECT</div>
+                </button>
+            </div>
+
+            <div class="auto-check-indicator"><span class="auto-badge active">⚡ AUTO-CHECK: ON</span></div>
+            <div class="keyboard-hint">💻 <span>Type letters</span> → <span>Auto-fills cell</span> | <span>← Backspace</span> → <span>Delete</span> | <span>Enter</span> → <span>Check</span></div>
+            <div class="level-info">
+                <div class="level-badge" id="levelBadge">📊 Simple Present Tense</div>
+                <div class="tense-badge" id="tenseBadge">Q1/10 | 0/100 pts</div>
+            </div>
+            <div class="cryptogram-area">
+                <div class="sentence-container"><div class="sentence-hint" id="sentenceHint">"She ___ to school every day."</div></div>
+                <div class="crypto-cells" id="cryptoCells"></div>
+            </div>
+            <div class="hint-area">
+                <button class="hint-btn" id="hintBtn">💡 HINT (10 POINTS)</button>
+                <div id="hintText" class="hint-text hidden"></div>
+            </div>
+
+            <!-- KEYBOARD COMPACT 3D -->
+            <div class="keyboard">
+                <div class="keyboard-row">
+                    <button class="key" data-letter="Q">Q</button><button class="key" data-letter="W">W</button><button class="key" data-letter="E">E</button><button class="key" data-letter="R">R</button><button class="key" data-letter="T">T</button><button class="key" data-letter="Y">Y</button><button class="key" data-letter="U">U</button><button class="key" data-letter="I">I</button><button class="key" data-letter="O">O</button><button class="key" data-letter="P">P</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" data-letter="A">A</button><button class="key" data-letter="S">S</button><button class="key" data-letter="D">D</button><button class="key" data-letter="F">F</button><button class="key" data-letter="G">G</button><button class="key" data-letter="H">H</button><button class="key" data-letter="J">J</button><button class="key" data-letter="K">K</button><button class="key" data-letter="L">L</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key key-special key-check" id="checkBtn">✓</button>
+                    <button class="key" data-letter="Z">Z</button><button class="key" data-letter="X">X</button><button class="key" data-letter="C">C</button><button class="key" data-letter="V">V</button><button class="key" data-letter="B">B</button><button class="key" data-letter="N">N</button><button class="key" data-letter="M">M</button>
+                    <button class="key key-special key-delete" id="deleteBtn">⌫</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn exit" id="exitBtn">🚪 EXIT</button>
+                <button class="action-btn reset" id="resetBtn">🔄 RESET</button>
+                <button class="action-btn minigame-btn" id="minigameBtn">🎲 MINI GAME</button>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+    </div>
+
+    <script src="js/levels.js"></script>
+    <script src="js/audio-manager.js"></script>
+    <script src="js/pwa-handler.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+    // =============================================
+    // SPLASH SCREEN — clean, guaranteed audio
+    // Uses embedded AUDIO_DATA from audio-manager.js
+    // =============================================
+    (function(){
+        var ss   = document.getElementById('splashScreen');
+        var tp   = document.getElementById('splashTapPrompt');
+        var sb   = document.getElementById('splashSkipBtn');
+        var lt   = document.getElementById('splashLoaderText');
+        var stars = document.getElementById('splashStars');
+        var gone = false;
+        var splashAudio = null;
+
+        // --- Stars ---
+        if (stars) {
+            for(var i=0;i<85;i++){
+                var e=document.createElement('div');e.className='splash-star';
+                var z=(Math.random()*2.5+0.8).toFixed(1);
+                e.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;--d:'+(Math.random()*2+1).toFixed(1)+'s;--delay:'+(Math.random()*3).toFixed(1)+'s';
+                stars.appendChild(e);
+            }
+        }
+
+        // --- Loading messages ---
+        var msgs=['Loading levels...','Preparing audio...','Setting up timer...','Almost ready...','Get ready! 🚀'];
+        var mi=0;
+        var miv=setInterval(function(){
+            if(!ss||ss.classList.contains('hide')){clearInterval(miv);return;}
+            mi=(mi+1)%msgs.length;
+            if(lt)lt.textContent=msgs[mi];
+        },900);
+
+        // --- Hide splash ---
+        function hideSplash(fast){
+            if(gone)return; gone=true;
+            clearInterval(miv);
+            if(lt)lt.textContent='✅ Ready!';
+            // Fade out splash audio
+            if(splashAudio){
+                try{
+                    var a=splashAudio, steps=25, vol=a.volume, step=vol/steps;
+                    var fi=setInterval(function(){
+                        if(a.volume>step){a.volume=Math.max(0,a.volume-step);}
+                        else{a.pause();clearInterval(fi);}
+                    },fast?40:100);
+                }catch(e){}
+            }
+            var delay=fast?400:2200;
+            if(ss)ss.style.transition='opacity '+(delay/1000).toFixed(1)+'s ease,visibility '+(delay/1000).toFixed(1)+'s ease';
+            if(ss)ss.classList.add('hide');
+            if(tp&&tp.parentNode)tp.parentNode.removeChild(tp);
+            if(sb){sb.style.display='none';sb.style.opacity='0';if(sb.parentNode)sb.parentNode.removeChild(sb);}
+            setTimeout(function(){if(ss)ss.style.display='none';},delay+300);
+        }
+
+        // --- Play splash sound DIRECTLY inside gesture handler ---
+        var audioStarted=false;
+        function playSplashAudio(){
+            if(audioStarted)return; audioStarted=true;
+            if(typeof AUDIO_DATA==='undefined'){return;}
+            try{
+                splashAudio=new Audio(AUDIO_DATA.splash);
+                splashAudio.volume=0.8;
+                var p=splashAudio.play();
+                if(p&&p.then){
+                    p.then(function(){
+                        if(lt)lt.textContent='🎵 Sound on!';
+                        if(tp){tp.style.opacity='0';setTimeout(function(){if(tp&&tp.parentNode)tp.parentNode.removeChild(tp);},500);}
+                    }).catch(function(e){console.warn('Splash audio:',e.message);});
+                }
+                if(typeof audioManager!=='undefined') audioManager.splashAudio=splashAudio;
+            }catch(e){console.warn('Splash audio error:',e);}
+        }
+
+        // --- Tap / click handler — called directly from onclick AND listeners ---
+        var tapHandled=false;
+        window.startSplash=function(){
+            if(tapHandled)return; tapHandled=true;
+            // Visual feedback
+            if(tp){tp.innerHTML='🎵 Loading sound...';tp.style.background='rgba(39,174,96,0.3)';}
+            // *** Play audio SYNCHRONOUSLY inside this gesture ***
+            playSplashAudio();
+            // Ripple
+            if(ss){
+                var r=document.createElement('div');
+                r.style.cssText='position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;background:rgba(162,89,255,0.5);pointer-events:none;z-index:6;animation:ripOut 0.8s ease-out forwards;';
+                ss.appendChild(r);
+                if(!document.getElementById('ripStyle')){
+                    var st=document.createElement('style');st.id='ripStyle';
+                    st.textContent='@keyframes ripOut{0%{width:10px;height:10px;margin:-5px 0 0 -5px;opacity:1}100%{width:700px;height:700px;margin:-350px 0 0 -350px;opacity:0;}}';
+                    document.head.appendChild(st);
+                }
+                setTimeout(function(){if(r.parentNode)r.parentNode.removeChild(r);},900);
+            }
+            // Auto-hide after splash sound duration (~3.5s)
+            setTimeout(function(){hideSplash(false);}, 3800);
+        };
+
+        // Attach to entire splash screen AND tap prompt
+        if(ss) ss.addEventListener('click', window.startSplash, {once:true});
+        if(ss) ss.addEventListener('touchstart', window.startSplash, {once:true, passive:true});
+        if(tp) tp.onclick=window.startSplash;
+
+        // Skip button — instant hide
+        if(sb) sb.addEventListener('click', function(e){
+            e.stopPropagation();
+            playSplashAudio();
+            setTimeout(function(){hideSplash(true);},200);
+        });
+
+        // Desktop autoplay attempt — works without gesture on most desktop browsers
+        setTimeout(function(){
+            if(tapHandled||typeof AUDIO_DATA==='undefined') return;
+            var test=new Audio(AUDIO_DATA.click); test.volume=0;
+            var p=test.play();
+            if(p&&p.then){
+                p.then(function(){
+                    if(!tapHandled){ tapHandled=true; playSplashAudio(); setTimeout(function(){hideSplash(false);},3800); if(tp&&tp.parentNode)tp.parentNode.removeChild(tp); if(sb){sb.style.display='none';if(sb.parentNode)sb.parentNode.removeChild(sb);}}
+                }).catch(function(){ /* mobile — keep tap prompt */ });
+            }
+        }, 500);
+
+        // Hard fallback — hide after 9s no matter what
+        setTimeout(function(){if(!gone)hideSplash(true);}, 9000);
+    })();
+    </script>
+</body>
+</html>

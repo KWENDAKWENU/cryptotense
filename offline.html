@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CryptoTense - Offline</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #1a1a3e, #24243e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+        
+        .offline-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 50px;
+            padding: 40px 30px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .offline-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .offline-title {
+            font-size: 2em;
+            background: linear-gradient(90deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+        
+        .offline-subtitle {
+            color: #ccc;
+            font-size: 1em;
+            margin-bottom: 30px;
+        }
+        
+        .offline-message {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+            border: 1px solid rgba(162, 89, 255, 0.3);
+        }
+        
+        .offline-message p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .offline-message p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .offline-features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .offline-feature {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            min-width: 100px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .offline-feature:hover {
+            transform: translateY(-5px);
+            border-color: rgba(162, 89, 255, 0.5);
+        }
+        
+        .offline-feature-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        
+        .offline-feature-text {
+            font-size: 11px;
+            color: #ccc;
+        }
+        
+        .retry-btn {
+            background: linear-gradient(45deg, #a259ff, #7b2ff7);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(162, 89, 255, 0.4);
+        }
+        
+        .retry-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(162, 89, 255, 0.6);
+        }
+        
+        .retry-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .offline-tip {
+            color: #888;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+        
+        .offline-version {
+            color: #666;
+            font-size: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon">📡</div>
+        <h1 class="offline-title">You're Offline</h1>
+        <div class="offline-subtitle">But you can still play!</div>
+        
+        <div class="offline-message">
+            <p>📱 <strong style="color: #4cd97b;">Good news!</strong> CryptoTense works offline.</p>
+            <p>✅ Previously loaded levels are available</p>
+            <p>🔊 Sound effects work offline (click, correct, wrong, retry, levelup, gameover, splash)</p>
+            <p>💾 Your progress is saved locally</p>
+            <p>🎮 You can play without internet connection</p>
+        </div>
+        
+        <div class="offline-features">
+            <div class="offline-feature">
+                <div class="offline-feature-icon">🎮</div>
+                <div class="offline-feature-text">27 Levels</div>
+            </div>
+            <div class="offline-feature">
+                <div class="offline-feature-icon">📚</div>
+                <div class="offline-feature-text">9 Tenses</div>
+            </div>
+            <div class="offline-feature">
+                <div class="offline-feature-icon">⭐</div>
+                <div class="offline-feature-text">Earn Points</div>
+            </div>
+        </div>
+        
+        <button class="retry-btn" onclick="location.reload()">
+            🔄 TRY AGAIN
+        </button>
+        
+        <div class="offline-tip">
+            💡 Connect to internet to load new levels and audio
+        </div>
+        
+        <div class="offline-version">
+            CryptoTense v2.0 | TIE Syllabus 2023
+        </div>
+    </div>
+    
+    <script>
+        // Check connection and redirect if online
+        window.addEventListener('online', () => {
+            window.location.href = '/';
+        });
+        
+        // Log status
+        console.log('📡 CryptoTense - Offline Mode Active');
+        console.log('✅ All downloaded content still available');
+    </script>
+</body>
+</html>

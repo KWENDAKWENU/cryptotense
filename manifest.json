@@ -1,0 +1,116 @@
+{
+    "name": "CryptoTense - Learn English Tenses",
+    "short_name": "CryptoTense",
+    "description": "Learn English Tenses the Fun Way! A game for Form One Tanzania students aligned with TIE Syllabus 2023",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0f0c29",
+    "theme_color": "#1a1a3e",
+    "orientation": "portrait",
+    "scope": "/",
+    "lang": "en",
+    "categories": ["education", "games", "learning"],
+    "icons": [
+        {
+            "src": "images/icon-72.png",
+            "sizes": "72x72",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/icon-96.png",
+            "sizes": "96x96",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/icon-128.png",
+            "sizes": "128x128",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/icon-144.png",
+            "sizes": "144x144",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/icon-152.png",
+            "sizes": "152x152",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/icon-384.png",
+            "sizes": "384x384",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "splash_pages": null,
+    "prefer_related_applications": false,
+    "related_applications": [],
+    "shortcuts": [
+        {
+            "name": "Play Game",
+            "short_name": "Play",
+            "description": "Start playing CryptoTense",
+            "url": "/?action=play",
+            "icons": [
+                {
+                    "src": "images/icon-96.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "Easy Mode",
+            "short_name": "Easy",
+            "description": "Play in Easy Mode",
+            "url": "/?mode=easy",
+            "icons": [
+                {
+                    "src": "images/icon-96.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "Medium Mode",
+            "short_name": "Medium",
+            "description": "Play in Medium Mode",
+            "url": "/?mode=medium",
+            "icons": [
+                {
+                    "src": "images/icon-96.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "Hard Mode",
+            "short_name": "Hard",
+            "description": "Play in Hard Mode",
+            "url": "/?mode=hard",
+            "icons": [
+                {
+                    "src": "images/icon-96.png",
+                    "sizes": "96x96"
+                }
+            ]
+        }
+    ]
+}
